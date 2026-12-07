@@ -31,22 +31,31 @@ import preprocessing_utils as pp
 def get_models(seed):
     """name -> (estimator, preprocessing strategy, hyperparameter grid).
 
-    Grids are reduced from notebook 06 so that 5 repeats stay feasible.
+    Grids follow the DATA1030 lectures and PS8 (see analysis notes):
+      Ridge, ElasticNet  alpha log-spaced, l1_ratio linear (lecture 9); values as in PS8
+      Random forest      max_depth 1..30 and unlimited, max_features 0.1..0.9 (lecture 15 table)
+                         + min_samples_leaf
+      XGBoost            max_depth 1..30 (lecture 15); reg_lambda log-spaced 0.01..100000
+                         (lecture 15 range 0.01..100, extended until the CV curve turns back up,
+                         lecture 9); learning_rate fixed at 0.03 and number of trees chosen by
+                         early stopping, not tuned (lecture 19)
+      KNN                n_neighbors and weights as in PS8
     """
     return {
         "Training mean": (DummyRegressor(strategy="mean"), "native", {}),
-        "Ridge": (Ridge(), "imputed", {"alpha": np.logspace(-3, 3, 7)}),
+        "Ridge": (Ridge(), "imputed", {"alpha": np.logspace(-3, 3, 13)}),
         "ElasticNet": (ElasticNet(max_iter=10000), "imputed",
-                       {"alpha": np.logspace(-3, 1, 5), "l1_ratio": [0.1, 0.5, 0.9]}),
+                       {"alpha": np.logspace(-3, 2, 11), "l1_ratio": [0.1, 0.3, 0.5, 0.7, 0.9]}),
         "Random forest": (RandomForestRegressor(n_estimators=100, random_state=seed, n_jobs=-1),
-                          "native", {"max_depth": [10, None], "max_features": [0.3, 0.5],
+                          "native", {"max_depth": [1, 3, 5, 10, 30, None],
+                                     "max_features": [0.1, 0.3, 0.5, 0.7, 0.9],
                                      "min_samples_leaf": [1, 5, 20]}),
-        "XGBoost": (XGBRegressor(n_estimators=1000, subsample=0.7, colsample_bytree=0.7,
-                                 eval_metric="rmse", random_state=seed, n_jobs=-1),
-                    "native", {"max_depth": [3, 5, 7], "learning_rate": [0.03, 0.1],
-                               "reg_lambda": [1, 10]}),
+        "XGBoost": (XGBRegressor(n_estimators=3000, learning_rate=0.03, subsample=0.7,
+                                 colsample_bytree=0.7, eval_metric="rmse", random_state=seed, n_jobs=-1),
+                    "native", {"max_depth": [1, 3, 5, 10, 30],
+                               "reg_lambda": list(np.logspace(-2, 5, 8))}),
         "KNN": (KNeighborsRegressor(), "imputed",
-                {"n_neighbors": [5, 15, 30, 50], "weights": ["uniform", "distance"]}),
+                {"n_neighbors": [1, 3, 5, 10, 20, 30, 50, 100], "weights": ["uniform", "distance"]}),
     }
 
 
