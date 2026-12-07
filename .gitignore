@@ -220,4 +220,6 @@ __marimo__/
 .streamlit/secrets.toml
 
 
-data/ 
+data/*
+!data/data_description.txt
+!data/README.md
