@@ -47,6 +47,10 @@ Modeling notebooks, fitted models, predictions, and evaluation metrics are not y
 | seaborn | 0.13.2 |
 | JupyterLab | 4.6.3 |
 | ipykernel | 7.3.0 |
+| scikit-learn | 1.9.0 |
+| XGBoost | 3.2.0 |
+| SHAP | 0.52.0 |
+| joblib | 1.6.0 |
 
 ## Run locally
 
