@@ -67,7 +67,7 @@ Permutation importance and mean |SHAP| agree on the top features: enrollment, sh
 - Create the environment from `environment.yml` (Python 3.14.6; versions below). Notebook 08 needs `shap`.
 - Run the notebooks in order from `src/`. Notebook 01 needs internet access and a later download may differ if the source data are revised. Notebook 07 takes about three to four hours on a laptop for five random states and the full grid; notebook 08 needs `results/07_best_model_seed0.joblib`, `results/07_test_predictions.csv` and `results/07_test_scores.csv` and asserts that they match.
 - Random states 0 to 4 are fixed in the code. Re-running reproduced the fold scores to 1e-14 and the figures byte for byte.
-- `data/` is not tracked except `data_description.txt`; notebooks 01, 02 and 04 regenerate it.
+- `data/` is tracked: the three raw CSVs downloaded by notebook 01, `ap_clean_2021.csv` from notebook 02 and `processed/04_preprocessing.joblib` from notebook 04 (about 55 MB in total). These are the exact files the results were computed from, so notebooks 05 to 08 can run without re-downloading. Re-running notebooks 01, 02 and 04 on 2026-12-07 reproduced all five files byte for byte.
 
 ## Python and package versions
 | Component | Version |
@@ -102,13 +102,13 @@ python -m jupyterlab
 
 Select the **Python (learning-curve-ds1030)** kernel when Jupyter asks; the notebooks were saved under other kernel names. Run all cells of the notebooks in the order of the analysis workflow above, `01` to `08`. Notebooks `05` and `06` are comparisons that the final results do not depend on. Use `src/` as the working directory because the notebooks refer to `../data/`, `../figures/` and `../results/`.
 
-Expected outputs: the three raw CSVs, `ap_clean_2021.csv` and `processed/04_preprocessing.joblib` in `data/`; the figures listed in `figures/README.md`; and the CSVs and five saved models listed in `results/README.md`.
+Expected outputs: the three raw CSVs, `ap_clean_2021.csv` and `processed/04_preprocessing.joblib` in `data/` (already in the repo); the figures listed in `figures/README.md`; and the CSVs and five saved models listed in `results/README.md`.
 
 ## Repository organization
 
 ```text
 learning_curve_ds1030/
-├── data/                 # Raw and cleaned CSVs and the preprocessing joblib, generated locally and ignored by Git; data_description.txt is tracked
+├── data/                 # Raw CSVs, cleaned CSV, preprocessing joblib and data_description.txt
 ├── figures/              # EDA, tuning, evaluation and interpretability figures (see figures/README.md)
 ├── results/              # CV and test scores, predictions, feature importance and the five saved models (see results/README.md)
 ├── report/               # Midterm report PDF and final presentation slides

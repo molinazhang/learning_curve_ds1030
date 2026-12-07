@@ -220,9 +220,7 @@ __marimo__/
 .streamlit/secrets.toml
 
 
-data/*
-!data/data_description.txt
-!data/README.md
+# data/ is tracked: the three raw CSVs, ap_clean_2021.csv and processed/04_preprocessing.joblib (about 55 MB)
 
 # macOS Finder metadata
 .DS_Store
