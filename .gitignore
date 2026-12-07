@@ -223,3 +223,6 @@ __marimo__/
 data/*
 !data/data_description.txt
 !data/README.md
+
+# macOS Finder metadata
+.DS_Store
